@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip the uploaded source
+        run: |
+          if [ ! -f invoice-desk.zip ]; then echo "Nothing to unpack."; exit 0; fi
+          unzip -o -q invoice-desk.zip && rm invoice-desk.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Invoice Desk source code"
+          git push
+
+  test:
+    needs: unpack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        if: hashFiles('package-lock.json') != ''
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        if: hashFiles('package-lock.json') != ''
+        run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - name: Type check
+        if: hashFiles('package-lock.json') != ''
+        run: npm run typecheck
+      - name: Unit tests
+        if: hashFiles('package-lock.json') != ''
+        run: npm test
+      - name: Build
+        if: hashFiles('package-lock.json') != ''
+        run: npm run build
+
+  windows-installer:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dist -- --win
+      - name: Read the version
+        id: version
+        shell: bash
+        run: echo "v=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.v }}
+          name: Invoice Desk ${{ steps.version.outputs.v }}
+          files: release/*.exe
