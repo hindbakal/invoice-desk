@@ -1,0 +1,59 @@
+{
+  "name": "invoice-desk",
+  "version": "1.0.0",
+  "description": "Bilingual (EN/FR) desktop invoicing app for Manitoba freelancers, with GST and PST, offline SQLite storage and PDF export.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "dist": "node build.mjs && electron-builder --publish never"
+  },
+  "author": "Hind Bakal",
+  "license": "MIT",
+  "devDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "build": {
+    "appId": "io.github.hindbakal.invoicedesk",
+    "productName": "Invoice Desk",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hindbakal/invoice-desk.git"
+  },
+  "homepage": "https://github.com/hindbakal/invoice-desk"
+}

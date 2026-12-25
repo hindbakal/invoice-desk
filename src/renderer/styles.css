@@ -1,0 +1,42 @@
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1d2433;--muted:#6b7385;--line:#e3e7ee;--accent:#1f4e79;--accent-2:#2f6ea8;--ok:#1f7a4d;--ok-bg:#e5f4ec;--warn:#a1460d;--warn-bg:#fdeee2;--danger:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+.shell{display:flex;min-height:100vh}
+.side{width:210px;background:var(--accent);color:#fff;display:flex;flex-direction:column;padding:18px 12px;gap:18px;flex-shrink:0}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;padding:0 6px}
+.logo{background:#fff;color:var(--accent);border-radius:7px;padding:3px 7px;font-size:12px}
+.side nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.side nav button,.lang{background:none;border:0;color:#dbe6f2;text-align:left;padding:9px 12px;border-radius:7px;font:inherit;cursor:pointer}
+.side nav button:hover,.side nav button.active{background:rgba(255,255,255,.15);color:#fff}
+.lang{border:1px solid rgba(255,255,255,.45);text-align:center}
+.content{flex:1;padding:26px 32px 40px;max-width:1100px}
+h1{font-size:24px;margin:0 0 16px;display:flex;align-items:center;gap:10px}h2{font-size:16px;margin:0 0 12px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:14px}.head h1{margin:0}.head p{margin:0}
+.actions{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{font-size:22px;display:block}.stat small{color:var(--muted)}
+.stat.warn{background:var(--warn-bg);border-color:#f3c9a6}.stat.warn strong{color:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.card.flush{padding:0;overflow:hidden}.pad{padding:16px 18px}.card h2.pad{padding-bottom:0}.narrow{max-width:520px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#f9fafc;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+tr:last-child td{border-bottom:0}tr.click{cursor:pointer}tr.click:hover td{background:#fafbfd}
+.n{text-align:right}.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}.muted{color:var(--muted)}.block{display:block}
+.lines td{padding:6px 10px}.w-qty{width:90px}.w-price{width:140px}
+label{display:block;font-size:13px;color:#3a4255;margin-bottom:12px}
+label.check{display:flex;gap:8px;align-items:center;font-size:14px}
+input,select,textarea{font:inherit;border:1px solid #cdd4df;border-radius:7px;padding:8px 10px;width:100%;background:#fff;color:var(--ink);margin-top:4px}
+input[type=checkbox]{width:auto;margin:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #9cc0e4;border-color:var(--accent-2)}
+.lines input{margin:0}
+.btn{background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--accent-2)}.btn.ghost{background:#fff;color:var(--accent)}.btn.ghost:hover{background:#eef3f8}
+.link{background:none;border:0;color:var(--accent-2);cursor:pointer;font:inherit;padding:0}.link:disabled{color:#b8bfcc;cursor:default}.link.danger{color:var(--danger)}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.badge.draft{background:#eef1f6;color:#3d4a63}.badge.sent{background:#e6effa;color:var(--accent)}.badge.paid{background:var(--ok-bg);color:var(--ok)}.badge.overdue{background:var(--warn-bg);color:var(--warn)}
+.totals div{display:flex;justify-content:space-between;padding:6px 0}.totals .grand{border-top:2px solid var(--accent);margin-top:6px;padding-top:10px;font-size:18px;color:var(--accent)}
+.flash{background:var(--ok-bg);color:var(--ok);border:1px solid #bfe3cf;border-radius:8px;padding:10px 14px}
